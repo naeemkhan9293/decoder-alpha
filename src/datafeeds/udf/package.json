@@ -12,6 +12,6 @@
   "scripts": {
     "compile": "tsc",
     "bundle-js": "rollup -c rollup.config.js",
-    "build": "npm run compile && npm run bundle-js"
+    "build": "node init && npm run compile && npm run bundle-js"
   }
 }

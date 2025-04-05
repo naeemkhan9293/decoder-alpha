@@ -7,16 +7,17 @@
     "react-error-overlay": "6.0.9"
   },
   "scripts": {
-    "start": "node scripts/start.js",
-    "build": "node scripts/build.js",
+    "start": "node init && node scripts/start.js",
+    "build": "node init && node scripts/build.js",
     "ionic:build": "npm run build",
     "ionic:serve": "npm run start",
     "test": "node scripts/test.js",
     "test-mocha": "mocha --timeout 10000 --recursive",
-    "start:mobile": "ionic capacitor run -l --external",
-    "build:mobile": "ionic capacitor build --prod",
-    "build:apk": "ionic capacitor build android --prod --release --no-open && cd android && ./gradlew assembleRelease && (path-exists androidKeyStore.keystore || keytool -genkey -v -keystore androidKeyStore.keystore -alias androidKeyStore -keyalg RSA -keysize 2048 -validity 10000) && java -jar apksigner.jar -ks androidKeyStore.keystore -a app/build/outputs/apk/release/app-release-unsigned.apk -ksAlias androidKeyStore",
-    "compile:apk": "ionic capacitor build android --info --no-build --prod --release --no-open && cd android && ./gradlew assembleRelease && (path-exists androidKeyStore.keystore || keytool -genkey -v -keystore androidKeyStore.keystore -alias androidKeyStore -keyalg RSA -keysize 2048 -validity 10000) && java -jar apksigner.jar -ks androidKeyStore.keystore -a app/build/outputs/apk/release/app-release-unsigned.apk -ksAlias androidKeyStore"
+    "start:mobile": "node init && ionic capacitor run -l --external",
+    "build:mobile": "node init && ionic capacitor build --prod",
+    "build:apk": "node init && ionic capacitor build android --prod --release --no-open && cd android && ./gradlew assembleRelease && (path-exists androidKeyStore.keystore || keytool -genkey -v -keystore androidKeyStore.keystore -alias androidKeyStore -keyalg RSA -keysize 2048 -validity 10000) && java -jar apksigner.jar -ks androidKeyStore.keystore -a app/build/outputs/apk/release/app-release-unsigned.apk -ksAlias androidKeyStore",
+    "compile:apk": "ionic capacitor build android --info --no-build --prod --release --no-open && cd android && ./gradlew assembleRelease && (path-exists androidKeyStore.keystore || keytool -genkey -v -keystore androidKeyStore.keystore -alias androidKeyStore -keyalg RSA -keysize 2048 -validity 10000) && java -jar apksigner.jar -ks androidKeyStore.keystore -a app/build/outputs/apk/release/app-release-unsigned.apk -ksAlias androidKeyStore",
+    "postinstall": "npm run start"
   },
   "dependencies": {
     "@awesome-cordova-plugins/app-version": "^5.41.0",
